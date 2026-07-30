@@ -2,28 +2,6 @@ package main
 
 import "fmt"
 
-func getInput() float64 {
-	var a float64
-	for {
-		_, err := fmt.Scan(&a)
-		if err == nil {
-			return a
-		}
-		fmt.Println("Error: please enter a number")
-	}
-}
-
-func getSymbol() string {
-	var c string
-	for {
-		_, err := fmt.Scan(&c)
-		if err == nil {
-			return c
-		}
-		fmt.Println("Error: please enter a symbol")
-	}
-}
-
 func main() {
 	for {
 		var (
@@ -35,14 +13,15 @@ func main() {
 		)
 
 		fmt.Println("Enter the first number:")
-		a = getInput()
+		getInput(&a, "Error: please enter a number")
+
 		fmt.Println("Enter the second number:")
-		b = getInput()
+		getInput(&b, "Error: please enter a number")
 
 		fmt.Println("Select a symbol: +, -, *, /")
-		c = getSymbol()
+		getInput(&c, "Error: please enter a symbol")
 
-		fmt.Printf("Your example: %v %s %v\n", a, c, b)
+		fmt.Printf("Your expression: %v %s %v\n", a, c, b)
 
 		switch c {
 		case "+":
@@ -69,7 +48,7 @@ func main() {
 		fmt.Printf("Result: %v\n", result)
 
 		fmt.Println("Do you want to exit? (1 - yes, 0 - no)")
-		fmt.Scan(&choice)
+		getInput(&choice, "Error: please enter 1 or 0")
 
 		switch choice {
 		case 0:
@@ -82,5 +61,17 @@ func main() {
 		default:
 			fmt.Println("Invalid input")
 		}
+	}
+}
+
+// getInput reads a value from standard input.
+func getInput(value any, msg string) {
+	for {
+		_, err := fmt.Scan(value)
+		if err == nil {
+			return
+		}
+
+		fmt.Println(msg)
 	}
 }
